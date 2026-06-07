@@ -1,4 +1,35 @@
-.vscode
-rssagg
+# Compiled binary (module: github.com/shaqnawe/rssagg)
+/rssagg
+*.exe
+
+# Go test / coverage output
+*.test
+*.out
+
+# Live-reload (air) build artifacts
+tmp/
+.air.toml
+
+# Logs
+*.log
+
+# Personal notes / scratch docs (not part of the project)
+CHEATSHEET.md
+NOTES.md
+TODO.md
+*.local.md
+
+# Environment / secrets (.env holds DATABASE_URL, PORT)
 .env
+.env.local
+.env.*.local
+
+# Editors / IDEs
+.vscode/
+.idea/
+
+# API client collections
 thunder-tests/
+
+# macOS
+.DS_Store

@@ -1,0 +1,34 @@
+-- name: CreatePost :one
+INSERT INTO posts (
+    id,
+    created_at,
+    updated_at,
+    feed_id,
+    title,
+    url,
+    description,
+    published_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+RETURNING *;
+
+-- name: GetPostsForUser :many
+SELECT posts.*
+FROM posts
+JOIN feeds ON posts.feed_id = feeds.id
+JOIN feed_follows ON feeds.id = feed_follows.feed_id
+WHERE feed_follows.user_id = $1
+ORDER BY posts.published_at DESC
+Limit $2;
+
+-- name: GetPostsByFeedID :many
+SELECT * FROM posts
+WHERE feed_id = $1
+ORDER BY published_at DESC;
+
+-- name: GetPostByID :one
+SELECT * FROM posts WHERE id = $1;
+
+-- name: GetAllPosts :many
+SELECT * FROM posts
+ORDER BY published_at DESC
+LIMIT $1 OFFSET $2;
